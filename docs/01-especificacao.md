@@ -1,5 +1,7 @@
 > **Atualização vigente — 08/10/2026:** consulte [Regras, pedidos e Administração](13-regras-pedidos-administracao.md). Retirada por CEP da cidade sem limite de km; Indicada com 100 pedidos/dia e revisão semestral; Oficial somente por documentos. Regras antigas conflitantes abaixo são histórico.
 
+> Documento histórico: consulte [CLAUDE.md](../CLAUDE.md) e [o alinhamento atual](29-alinhamento-claude.md) para regras e decisões posteriores.
+
 # Especificação do marketplace local
 
 Versão 0.9 — 03/10/2026. Inclui classificações de lojas e vitrines modulares, além da regra global de prazo por distância.
@@ -63,7 +65,7 @@ Decisões confirmadas na quinta rodada:
 
 **Decisão adicional confirmada:** prazo de transporte calculado conforme a distância do trajeto da entrega, por regra única da plataforma para todos os sellers, combinado com o prazo de despacho de cada seller. Somente a administração autorizada do marketplace configura essa regra; seller mantém controle de sua tarifa de frete por km e do corte conforme regras já definidas.
 
-Permanecem pendentes nome/domínio, municípios adicionais, percentual da comissão, tratamento de descontos na sua base, condições de recebimento, identidade visual, orçamento e tecnologia. Fórmula e parâmetros de tempo para entrega por distância ainda precisam ser definidos. Cadastro de feriados e regras técnicas de calendário estão propostos em operação. Aprovação automática de sellers ou produtos no futuro não está autorizada por estas decisões.
+Permanecem pendentes nome/domínio, municípios adicionais, percentual da comissão, tratamento de descontos na sua base, condições de recebimento, identidade visual e orçamento. A hospedagem selecionada é a Oracle Cloud Infrastructure, com PostgreSQL como banco inicial. Consulte [arquitetura e ambientes](04-arquitetura.md#hospedagem-e-ambientes). Fórmula e parâmetros de tempo para entrega por distância ainda precisam ser definidos. Cadastro de feriados e regras técnicas de calendário estão propostos em operação. Aprovação automática de sellers ou produtos no futuro não está autorizada por estas decisões.
 
 ## 2. Terminologia
 

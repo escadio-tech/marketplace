@@ -1,5 +1,7 @@
 > **Atualização vigente — 08/10/2026:** consulte [Regras, pedidos e Administração](13-regras-pedidos-administracao.md). Retirada por CEP da cidade sem limite de km; Indicada com 100 pedidos/dia e revisão semestral; Oficial somente por documentos. Regras antigas conflitantes abaixo são histórico.
 
+> Documento histórico: consulte [CLAUDE.md](../CLAUDE.md) e [o alinhamento atual](29-alinhamento-claude.md) para regras e decisões posteriores.
+
 # Decisões e roteiro de construção
 
 ## 1. Primeira rodada — respostas registradas em 02/10/2026
@@ -87,7 +89,7 @@ Confirmado: calcular o prazo de transporte pela distância da entrega, com regra
 | D25 | Site responsivo atende o início ou aplicativo móvel é indispensável? |
 | D26 | Sem estimativas no momento; levantamento de sellers, produtos, pedidos e simultaneidade adiado pelo proprietário |
 | D27 | Qual orçamento mensal de infraestrutura e serviços e qual data-alvo de lançamento? |
-| D28 | Stack, hospedagem, serviço fiscal e domínio pendentes. Escolha do provedor de pagamento adiada pelo proprietário |
+| D28 | Stack de aplicação, Oracle Cloud Infrastructure e PostgreSQL aprovados em 16/11/2026. Serviço fiscal a detalhar. Escolha do provedor de pagamento adiada pelo proprietário. [Arquitetura](04-arquitetura.md#stack-aprovada) |
 | D29 | Quais relatórios e integrações devem existir antes da primeira venda? |
 | D30 | Será um piloto com lojas convidadas? Quais lojas e cenários reais participarão? |
 
@@ -104,6 +106,8 @@ Confirmado: calcular o prazo de transporte pela distância da entrega, com regra
 | 6 — Piloto | Operação com volume e sellers controlados | Correções concluídas, recuperação testada e monitoramento ativo |
 | 7 — Expansão | Cupons, campanhas, importações, avaliações e integrações | Prioridades revistas com uso real |
 | 8 — Extensões | B2B, múltiplas unidades, serviços e multicanal | Necessidade comercial, regras e orçamento aprovados |
+
+**Primeira entrega da fundação.** Subir frontend, API e PostgreSQL localmente com Docker Compose e validar a comunicação entre eles. Aplicar as primeiras migrações e carregar duas lojas e contas fictícias. Em seguida, implementar o login e verificar que um vendedor só consegue consultar os dados da própria loja, inclusive ao chamar a API diretamente. Usar o protótipo como referência para as telas.
 
 P0 precisa estar concluído antes de venda real. P1 pode ser antecipado quando indispensável ao piloto. P2 não é descartado; deve receber especificação própria antes de desenvolvimento.
 
@@ -134,7 +138,8 @@ Em 03/10, o proprietário transferiu o desenho para o Google Stitch. Em 05/10/20
 | Cadastro e aprovação | Confirmado para o início | CNPJ obrigatório, adesão aberta, aprovação dos primeiros sellers |
 | Equipe | Confirmado | Permissões individuais; ações especiais ainda a detalhar |
 | Marca e fiscal | Pendente | D19, D24 |
-| Stack, infraestrutura e cronograma | Pendente | D27–28 |
+| Stack, hospedagem e banco inicial | Aprovados | D28. Next.js, NestJS e PostgreSQL na Oracle Cloud Infrastructure. Priorizar Ampere A1 Always Free em homologação, com Ampere A2 como opção paga sob demanda. [Plano de hospedagem](04-arquitetura.md#hospedagem-e-ambientes) |
+| Orçamento, cronograma e dimensionamento de produção | Pendentes | D27–28 |
 | Volume | Adiado | Proprietário ainda não dispõe de estimativas; não bloquear documentação/protótipo |
 
 Ao responder, registrar ID, escolha, justificativa e data; atualizar requisitos impactados, sem deixar uma proposta antiga parecendo decisão vigente.
