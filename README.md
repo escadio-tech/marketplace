@@ -1,4 +1,12 @@
-# Tem Logo Ali · versão 0.16
+# MKT Local · documentação e protótipo histórico
+
+**Referência atual de produto:** [CLAUDE.md](CLAUDE.md). Decisões do PO registradas prevalecem sobre esse arquivo; ele prevalece sobre o PRD e o protótipo. Propostas e pendências continuam sujeitas a decisão.
+
+**Estado desta cópia:** o código aqui é o protótipo HTML/JavaScript 0.16 descrito abaixo. O CLAUDE também relata uma aplicação posterior em Next.js em outro repositório; `apps/web`, os comandos e a infraestrutura descritos nele não estão presentes nesta cópia. Não se deve interpretar o histórico de implementação daquela aplicação como funcionalidade comprovada aqui. Veja [o diagnóstico e os próximos passos](docs/29-alinhamento-claude.md).
+
+Os documentos anteriores são históricos quando conflitarem com o CLAUDE, inclusive as escolhas de infraestrutura. O provedor da VPS continua pendente na referência atual.
+
+## Protótipo Tem Logo Ali · versão 0.16
 
 Inventário e documentação atualizados em 30/10/2026. Confirmação inicial de cidade/CEP, preenchimento do cadastro, catálogo por cobertura e cotação de frete lateral implementados. Cadastro/login do comprador, perfil, endereços e recompra disponíveis. O index standalone incorpora as áreas de venda e inicia deslogado a cada abertura/recarga. Domínio adquirido: **temlogoali.com.br**.
 
@@ -6,6 +14,7 @@ Inventário e documentação atualizados em 30/10/2026. Confirmação inicial de
 - [Localização, frete lateral e cobertura](docs/15-localizacao-frete-e-cobertura.md)
 - [Conta do comprador e navegação](docs/14-conta-comprador-e-navegacao.md)
 - [Documentação consolidada](docs/DOCUMENTACAO-CONSOLIDADA-2026-10-08.md)
+- [Arquitetura e plano de hospedagem na Oracle Cloud](docs/04-arquitetura.md#hospedagem-e-ambientes)
 - [Regras novas, estados dos pedidos e Administração](docs/13-regras-pedidos-administracao.md)
 - [Abrir o projeto standalone](ABRIR-MARKETPLACE.html)
 

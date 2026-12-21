@@ -1,6 +1,8 @@
 # Arquitetura e qualidade
 
-Proposta técnica inicial. Não há stack ou infraestrutura contratada. Escolhas de bibliotecas e serviços serão verificadas na documentação oficial quando selecionadas.
+> Documento histórico: consulte [CLAUDE.md](../CLAUDE.md) e [o alinhamento atual](29-alinhamento-claude.md) para regras e decisões posteriores.
+
+Arquitetura do Tem Logo Ali. A stack recomendada foi aprovada em 16/11/2026. O desenvolvimento começa em ambiente local. O provisionamento na Oracle Cloud Infrastructure (OCI) fica para a homologação online.
 
 ## 1. Estrutura proposta
 
@@ -9,6 +11,26 @@ Começar com uma aplicação modular: interface pública, painel seller e painel
 Isso permite construir por etapas sem introduzir serviços distribuídos desnecessariamente no início. A divisão lógica em identidade, sellers, catálogo, estoque, checkout, pedidos, pagamento, logística, financeiro e comunicação deve existir desde a primeira implementação.
 
 O mecanismo de persistência precisa suportar transações e concorrência. Buscador dedicado, cache e múltiplas instâncias serão adicionados conforme volume e medições; não são garantias implícitas de escala. Camada de autorização é obrigatória mesmo se o banco tiver isolamento adicional por linha.
+
+### Stack aprovada
+
+| Camada | Tecnologia |
+|---|---|
+| Frontend | Next.js 16, React e TypeScript para a vitrine e os painéis. |
+| Backend | NestJS, TypeScript e API REST documentada em OpenAPI. Node.js 26 LTS é a versão de referência, sujeita à validação das dependências em Linux ARM. |
+| Banco e tarefas | PostgreSQL 18 com migrações versionadas e fila persistente consumida por um worker Node.js. |
+| Infraestrutura | Docker Compose, VM Linux na OCI e Nginx com HTTPS. OCI Object Storage para mídias e documentos, com CDN para conteúdo público quando necessário. |
+
+### Hospedagem e ambientes
+
+| Ambiente | Configuração inicial |
+|---|---|
+| Desenvolvimento | Docker Compose local com frontend, API, worker e PostgreSQL 18. Popular a base com lojas, produtos, compradores e pedidos fictícios. |
+| Homologação | VM Linux Ampere A1 Always Free na OCI, com até 2 OCPUs e 12 GB de RAM, conforme a capacidade disponível na região principal da conta. Rodar os mesmos serviços com banco em volume persistente. Usar dados fictícios, acesso restrito e pagamentos no sandbox do provedor quando disponível. |
+| Homologação paga, se necessária | Ampere A2 com 1 OCPU e 8 GB de RAM. Referência de 16/11/2026 de cerca de R$ 115/mês para computação, ou R$ 150/mês com 160 GB de disco balanceado integralmente cobrado, antes de impostos e serviços adicionais. |
+| Produção | Ambiente separado com credenciais e banco próprios. Manter PostgreSQL e definir a capacidade e a topologia após homologação e testes de carga. Separar o banco da VM da aplicação ou usar PostgreSQL gerenciado conforme disponibilidade e orçamento. |
+
+Validar a região principal e a disponibilidade da A1 no provisionamento. Manter um backup do PostgreSQL de homologação fora da VM, pois a OCI pode retomar instâncias gratuitas ociosas. Antes de aceitar vendas reais, testar a restauração do banco e os fluxos de confirmação de pagamento, conciliação e estorno parcial. [Recursos Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Preços da Oracle Brasil](https://www.oracle.com/br/cloud/price-list/)
 
 ## 2. Modelo conceitual
 
